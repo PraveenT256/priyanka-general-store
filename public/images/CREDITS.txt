@@ -4,3 +4,61 @@ salt.webp
 
 sugar.png, potato.png, onion.jpg, atta.png, maida.jpg, sooji.png, mishri.jpg
   Supplied by the shop owner.
+
+Loose fruit and vegetables, from Wikimedia Commons (resized):
+
+produce/tomato.jpg
+  "Tomato_je.jpg" by Softeis, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Tomato_je.jpg
+
+produce/cauliflower.jpg
+  "Chou-fleur_02.jpg" by Coyau, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Chou-fleur_02.jpg
+
+produce/carrot.jpg
+  "Vegetable-Carrot-Bundle-wStalks.jpg" by Evan-Amos, Public domain
+  https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg
+
+produce/cabbage.jpg
+  "Savoy Cabbage wrinkles.jpg" by Sheila Sund, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Savoy_Cabbage_wrinkles.jpg
+
+produce/garlic.jpg
+  "Opened garlic bulb with garlic clove.jpg" by Dubravko Sorić (SoraZG on Flickr), CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Opened_garlic_bulb_with_garlic_clove.jpg
+
+produce/ginger.jpg
+  "Ginger rhizome.jpg" by Mk2010, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Ginger_rhizome.jpg
+
+produce/apple.jpg
+  "Red Apple.jpg" by Abhijit Tembhekar from Mumbai, India, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Red_Apple.jpg
+
+produce/brinjal.jpg
+  "Brinjal in Thiruvananthapuram.jpg" by Shagil Kannur, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Brinjal_in_Thiruvananthapuram.jpg
+
+produce/coriander.jpg
+  "Bunches of coriander leaves.jpg" by Kpsudeep, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Bunches_of_coriander_leaves.jpg
+
+produce/cucumber.jpg
+  "Ryerson Market cucumbers on sale.jpg" by Jason Zhang, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Ryerson_Market_cucumbers_on_sale.jpg
+
+produce/lemon.jpg
+  "Lemon - whole and split.jpg" by Ivar Leidus, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Lemon_-_whole_and_split.jpg
+
+produce/green-chilli.jpg
+  "Green chili peppers.jpg" by Shalu Sharma, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Green_chili_peppers.jpg
+
+produce/spinach.jpg
+  "Spinach Plant Nourishment Meal Fresh Healthy Bio.jpg" by ThiloBecker, CC0
+  https://commons.wikimedia.org/wiki/File:Spinach_Plant_Nourishment_Meal_Fresh_Healthy_Bio.jpg
+
+produce/banana.jpg
+  "HK food 海南本地香蕉 Hainan local yellow banana fruit October 2026 N13P 01.jpg" by KingHill Mount Z, CC0
+  https://commons.wikimedia.org/wiki/File:HK_food_%E6%B5%B7%E5%8D%97%E6%9C%AC%E5%9C%B0%E9%A6%99%E8%95%89_Hainan_local_yellow_banana_fruit_October_2026_N13P_01.jpg
