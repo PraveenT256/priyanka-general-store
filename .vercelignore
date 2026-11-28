@@ -1,0 +1,9 @@
+# Not uploaded to Vercel: dependencies and build output (Vercel makes its own),
+# local tool settings, and the owner's original photo copies.
+node_modules
+dist
+.claude
+/images
+.env
+.env.*
+*.local

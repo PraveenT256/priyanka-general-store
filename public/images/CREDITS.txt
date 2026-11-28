@@ -1,0 +1,6 @@
+salt.webp
+  "Tata salt packet photo" by MT731, licensed CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Tata_salt_packet_photo.webp
+
+sugar.png, potato.png, onion.jpg, atta.png, maida.jpg, sooji.png, mishri.jpg
+  Supplied by the shop owner.
