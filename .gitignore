@@ -1,0 +1,13 @@
+node_modules
+dist
+
+# Owner's original photo copies (the app uses the copies in public/images)
+/images/
+
+# Secrets and local settings must never be committed
+.env
+.env.*
+*.local
+*.pem
+*.key
+.claude/settings.local.json
