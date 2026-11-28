@@ -141,7 +141,7 @@ export default function App() {
           ) : (
             <section aria-label="Items in stock">
               <div className="toolbar">
-                {items.length > 5 && (
+                {items.length > 0 && (
                   <div className="search">
                     <label className="sr-only" htmlFor="search">
                       Search groceries
