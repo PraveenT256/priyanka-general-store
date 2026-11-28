@@ -86,12 +86,91 @@ export const BUILT_IN_PHOTOS = {
   'mishri sugar': '/images/mishri.jpg',
 }
 
+// Real photos of loose fruit and vegetables (from Wikimedia Commons, see
+// public/images/CREDITS.txt). These only match when the name is just the produce,
+// optionally with words like "fresh" or "red", so "Tomato Ketchup" or
+// "Red Chilli Powder" keep their packet pictures.
+const P = (file) => `/images/produce/${file}.jpg`
+export const PRODUCE_PHOTOS = {
+  garlic: P('garlic'),
+  ginger: P('ginger'),
+  'ginger root': P('ginger'),
+  tomato: P('tomato'),
+  tomatoes: P('tomato'),
+  chilli: P('green-chilli'),
+  chillies: P('green-chilli'),
+  chili: P('green-chilli'),
+  chilies: P('green-chilli'),
+  coriander: P('coriander'),
+  'coriander leaves': P('coriander'),
+  cilantro: P('coriander'),
+  lemon: P('lemon'),
+  lemons: P('lemon'),
+  carrot: P('carrot'),
+  carrots: P('carrot'),
+  cabbage: P('cabbage'),
+  'patta gobhi': P('cabbage'),
+  'patta gobi': P('cabbage'),
+  'band gobhi': P('cabbage'),
+  cauliflower: P('cauliflower'),
+  gobhi: P('cauliflower'),
+  gobi: P('cauliflower'),
+  'phool gobhi': P('cauliflower'),
+  'phool gobi': P('cauliflower'),
+  brinjal: P('brinjal'),
+  brinjals: P('brinjal'),
+  eggplant: P('brinjal'),
+  cucumber: P('cucumber'),
+  cucumbers: P('cucumber'),
+  spinach: P('spinach'),
+  banana: P('banana'),
+  bananas: P('banana'),
+  apple: P('apple'),
+  apples: P('apple'),
+}
+
+// Words that only describe produce; ignored when matching produce photos.
+const DESCRIBING = new Set([
+  'fresh', 'desi', 'organic', 'local', 'red', 'green', 'small', 'big', 'loose',
+  'new', 'premium', 'indian', 'farm', 'leaves', 'leaf',
+])
+
 // Other spellings people use, mapped to the spelling used above and on packets.
 // Add your own here.
 export const SEARCH_SPELLINGS = {
   misri: 'mishri',
   mishree: 'mishri',
   misree: 'mishri',
+  adrak: 'ginger',
+  adrakh: 'ginger',
+  tamatar: 'tomato',
+  tamater: 'tomato',
+  tamaatar: 'tomato',
+  mirch: 'chilli',
+  mirchi: 'chilli',
+  hari: 'green',
+  dhania: 'coriander',
+  dhaniya: 'coriander',
+  kothmir: 'coriander',
+  nimbu: 'lemon',
+  nimboo: 'lemon',
+  limbu: 'lemon',
+  gajar: 'carrot',
+  baingan: 'brinjal',
+  baigan: 'brinjal',
+  bengan: 'brinjal',
+  kheera: 'cucumber',
+  khira: 'cucumber',
+  palak: 'spinach',
+  kela: 'banana',
+  kele: 'banana',
+  seb: 'apple',
+  saib: 'apple',
+  lahsun: 'garlic',
+  lehsun: 'garlic',
+  lasun: 'garlic',
+  lehsan: 'garlic',
+  lahsan: 'garlic',
   aloo: 'potato',
   alu: 'potato',
   aaloo: 'potato',
@@ -140,11 +219,20 @@ export function cleanName(name = '') {
     .join(' ')
 }
 
-// The built-in photo for a name: the whole name first, then each word from the
-// last one back ("Red onions" → "onions", "Onion (red)" → "onion").
+// Produce photo only when the name is just the produce: "Hari Mirch" → chilli,
+// "Fresh Tomatoes 1kg" → tomato, but "Tomato Ketchup" → none.
+function producePhotoFor(cleaned) {
+  const words = cleaned.split(' ').filter((w) => w && !DESCRIBING.has(w))
+  return words.length ? (PRODUCE_PHOTOS[words.join(' ')] ?? null) : null
+}
+
+// The built-in photo for a name: the whole name first, then loose produce, then
+// each word from the last one back ("Red onions" → "onions", "Onion (red)" → "onion").
 export function builtInPhotoFor(name = '') {
   const cleaned = cleanName(name)
   if (BUILT_IN_PHOTOS[cleaned]) return BUILT_IN_PHOTOS[cleaned]
+  const produce = producePhotoFor(cleaned)
+  if (produce) return produce
   const word = cleaned.split(' ').reverse().find((w) => BUILT_IN_PHOTOS[w])
   return word ? BUILT_IN_PHOTOS[word] : null
 }

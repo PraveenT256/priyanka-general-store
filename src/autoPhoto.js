@@ -10,7 +10,8 @@ import { safePicture } from './safety.js'
 
 // Only names that found pictures are remembered across visits. Names that found
 // nothing are only skipped until the page is reloaded, so they get another try.
-const CACHE_KEY = 'grocery-shop:photo-cache-v5'
+// v6: forget results remembered before the better ranking (e.g. "Garlic Spread").
+const CACHE_KEY = 'grocery-shop:photo-cache-v6'
 
 // Remembered results are checked again when read back: only allowed picture addresses.
 function loadCache() {
@@ -97,23 +98,38 @@ async function search(name) {
 
 async function searchOnce(query) {
   const data = await fetchJson(
-    'https://search.openfoodfacts.org/search?page_size=20&fields=product_name,brands,image_front_url&q=' +
+    // 50 results: for common produce like garlic, the first 20 are often entries
+    // without photos, and plain packs (Waitrose, Tesco, ...) come a little later.
+    'https://search.openfoodfacts.org/search?page_size=50&fields=product_name,brands,image_front_url&q=' +
       encodeURIComponent(query),
   )
 
-  // Products whose name contains every word searched for come first.
   const words = query.split(/\s+/).filter(Boolean)
   if (!Array.isArray(data?.hits)) return []
-  const matches = (hit) => {
-    const title = [hit.product_name].flat().join(' ').toLowerCase()
-    return words.every((w) => title.includes(w))
+
+  // Best match first:
+  //   0  named exactly what you typed ("Garlic")
+  //   1  contains every word, plus a few others ("Peeled garlic cloves")
+  //   2  contains every word in a longer name ("Garlic spread with herbs")
+  //   3  everything else
+  // Within each group, shorter (plainer) names come first.
+  const titleOf = (hit) =>
+    [hit.product_name].flat().join(' ').toLowerCase().replace(/[^\p{L}\s]/gu, ' ').replace(/\s+/g, ' ').trim()
+  const rank = (hit) => {
+    const title = titleOf(hit)
+    if (title === words.join(' ')) return 0
+    if (!words.every((w) => title.includes(w))) return 3
+    return title.split(' ').length <= words.length + 2 ? 1 : 2
   }
   // Only branded products with a front photo.
   const branded = (hit) =>
     hit.image_front_url && [hit.brands].flat().join('').replace(/^xx:/, '').trim() !== ''
-  const hits = (data.hits ?? []).filter(branded)
-  const urls = [...hits.filter(matches), ...hits.filter((hit) => !matches(hit))]
-    .map((hit) => safePicture(hit.image_front_url)) // only addresses on the allowed list
+  const hits = data.hits
+    .filter(branded)
+    .map((hit, order) => ({ hit, order, rank: rank(hit), length: titleOf(hit).length }))
+    .sort((a, b) => a.rank - b.rank || a.length - b.length || a.order - b.order)
+  const urls = hits
+    .map(({ hit }) => safePicture(hit.image_front_url)) // only addresses on the allowed list
     .filter(Boolean)
   return [...new Set(urls)]
 }

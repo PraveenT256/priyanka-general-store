@@ -13,7 +13,7 @@ const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(
 // When the shop's own pictures are added to the app, items that had an online
 // picture picked earlier switch to the shop's picture. This runs once per version;
 // raise the number after adding new built-in pictures to run it again.
-const OWN_PICTURES_VERSION = 'grocery-shop:own-pictures-v3'
+const OWN_PICTURES_VERSION = 'grocery-shop:own-pictures-v4' // v4: fruit & vegetable photos
 function useOwnPicturesFirst(setItems) {
   useEffect(() => {
     try {
